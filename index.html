@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carry For Me — Seyahat et. Taşı. Kazan.</title>
+<meta name="description" content="Seyahat ederken başkalarının eşyalarını taşı kazan. Ya da güvendiğin bir yolcuya eşyanı teslim et." />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --blue: #378ADD;
+    --blue-light: #E6F1FB;
+    --blue-dark: #185FA5;
+    --green-light: #EAF3DE;
+    --green-dark: #3B6D11;
+    --text: #111;
+    --text-secondary: #666;
+    --text-tertiary: #999;
+    --bg: #fff;
+    --bg-secondary: #f7f7f5;
+    --border: rgba(0,0,0,0.1);
+    --border-hover: rgba(0,0,0,0.25);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    border-bottom: 0.5px solid var(--border);
+    background: var(--bg);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-size: 14px; color: var(--text-secondary); text-decoration: none; cursor: pointer; }
+  .nav-links a:hover { color: var(--text); }
+  .lang-toggle { display: flex; gap: 4px; }
+  .lang-btn { cursor: pointer; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 0.5px solid var(--border-hover); background: transparent; color: var(--text-secondary); font-family: inherit; }
+  .lang-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .nav-cta { background: var(--blue); color: #fff; border: none; padding: 8px 18px; border-radius: var(--radius-md); font-size: 14px; cursor: pointer; font-family: inherit; }
+
+  /* HERO */
+  .hero { padding: 5rem 2.5rem 4rem; max-width: 1100px; margin: 0 auto; text-align: center; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--blue-light); color: var(--blue-dark); font-size: 12px; padding: 5px 14px; border-radius: 999px; margin-bottom: 1.5rem; }
+  .hero h1 { font-size: 52px; font-weight: 600; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 1.2rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .hero h1 em { color: var(--blue); font-style: normal; }
+  .hero p { font-size: 17px; color: var(--text-secondary); line-height: 1.7; max-width: 540px; margin: 0 auto 2.5rem; }
+  .role-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 700px; margin: 0 auto 3rem; }
+  .role-card { background: var(--bg); border: 0.5px solid var(--border-hover); border-radius: var(--radius-lg); padding: 1.5rem; cursor: pointer; text-align: left; transition: border-color 0.15s; text-decoration: none; color: inherit; display: block; }
+  .role-card:hover { border-color: var(--blue); }
+  .role-card.featured { border: 2px solid var(--blue); }
+  .role-icon { width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 22px; }
+  .role-icon.blue { background: var(--blue-light); }
+  .role-icon.green { background: var(--green-light); }
+  .role-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .role-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .role-badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 999px; margin-top: 10px; }
+  .badge-blue { background: var(--blue-light); color: var(--blue-dark); }
+  .badge-green { background: var(--green-light); color: var(--green-dark); }
+
+  /* STATS */
+  .stats-bar { border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); padding: 1.5rem 2.5rem; }
+  .stats-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat-item { text-align: center; padding: 0.5rem; border-right: 0.5px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 26px; font-weight: 600; color: var(--blue); }
+  .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* HOW */
+  .how-section { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 12px; color: var(--blue); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-title { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 0.5rem; }
+  .section-desc { font-size: 15px; color: var(--text-secondary); max-width: 520px; line-height: 1.7; margin-bottom: 3rem; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 2.5rem; }
+  .tab { padding: 8px 20px; border-radius: 999px; border: 0.5px solid var(--border-hover); font-size: 14px; cursor: pointer; background: transparent; color: var(--text-secondary); font-family: inherit; }
+  .tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .step-card { background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 1.25rem; }
+  .step-num { font-size: 11px; color: var(--blue); font-weight: 600; margin-bottom: 10px; }
+  .step-icon { font-size: 24px; margin-bottom: 10px; }
+  .step-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .step-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* TRUST */
+  .trust-section { background: var(--bg-secondary); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); padding: 5rem 2.5rem; }
+  .trust-inner { max-width: 1100px; margin: 0 auto; }
+  .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 3rem; }
+  .trust-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; }
+  .trust-card .t-icon { font-size: 24px; margin-bottom: 1rem; display: block; }
+  .trust-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .trust-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* CTA */
+  .cta-section { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .cta-box { background: var(--blue); border-radius: var(--radius-lg); padding: 3.5rem; text-align: center; color: #fff; }
+  .cta-box h2 { font-size: 32px; font-weight: 600; margin-bottom: 1rem; letter-spacing: -0.5px; }
+  .cta-box p { font-size: 16px; opacity: 0.85; margin-bottom: 2rem; line-height: 1.7; }
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cta-white { background: #fff; color: var(--blue); border: none; padding: 12px 28px; border-radius: var(--radius-md); font-size: 15px; cursor: pointer; font-family: inherit; font-weight: 600; }
+  .cta-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.5); padding: 12px 28px; border-radius: var(--radius-md); font-size: 15px; cursor: pointer; font-family: inherit; }
+  .cta-white:hover { background: #f0f0f0; }
+
+  /* FOOTER */
+  footer { border-top: 0.5px solid var(--border); padding: 2rem 2.5rem; max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; cursor: pointer; }
+  footer small { font-size: 12px; color: var(--text-tertiary); }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 34px; }
+    .role-cards, .steps-grid, .trust-grid, .stats-inner { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-right: none; border-bottom: 0.5px solid var(--border); }
+    .stat-item:nth-child(even) { border-right: none; }
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero, .how-section, .cta-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+  }
+  @media (max-width: 480px) {
+    .steps-grid, .trust-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo"><span class="logo-dot"></span>Carry For Me</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#how" id="nav-how">Nasıl çalışır?</a>
+      <a href="#trust" id="nav-trust">Güven & Güvenlik</a>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-tr" onclick="setLang('tr')">TR</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="nav-cta" id="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Başla</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag" id="hero-tag">✈️ Seyahat et. Taşı. Kazan.</div>
+  <h1 id="hero-h1">Yolculuğunu <em>kazanca</em> dönüştür</h1>
+  <p id="hero-p">Zaten seyahat ediyorsun — neden boş bavulunla gittin? Başkalarının eşyalarını taşı, ekstra para kazan. Ya da güvendiğin bir yolcuya eşyanı teslim et.</p>
+  <div class="role-cards">
+    <a href="#how" class="role-card featured">
+      <div class="role-icon blue">🎒</div>
+      <h3 id="card1-h">Taşıyıcı ol</h3>
+      <p id="card1-p">Seyahat ederken başkalarının eşyalarını taşı, her teslimat için ücret al.</p>
+      <div class="role-badge badge-blue" id="card1-badge">Yolcular için →</div>
+    </a>
+    <a href="#how" class="role-card">
+      <div class="role-icon green">📦</div>
+      <h3 id="card2-h">Eşya gönder</h3>
+      <p id="card2-p">Gidecek bir yolcu bul, eşyanı emanet et — kurye fiyatının çok altında.</p>
+      <div class="role-badge badge-green" id="card2-badge">Göndericiler için →</div>
+    </a>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">8.200+</div><div class="stat-label" id="stat1">Aktif taşıyıcı</div></div>
+    <div class="stat-item"><div class="stat-num">340+</div><div class="stat-label" id="stat2">Güzergah</div></div>
+    <div class="stat-item"><div class="stat-num">%70</div><div class="stat-label" id="stat3">Kurye tasarrufu</div></div>
+    <div class="stat-item"><div class="stat-num">4.9 ★</div><div class="stat-label" id="stat4">Ortalama puan</div></div>
+  </div>
+</div>
+
+<div class="how-section" id="how">
+  <div class="section-label" id="how-label">Nasıl çalışır?</div>
+  <div class="section-title" id="how-title">İki taraf, tek platform</div>
+  <p class="section-desc" id="how-desc">Taşıyıcılar ve göndericiler platformumuzda buluşur. Güvenli ödeme, sigorta ve değerlendirme sistemiyle her iki taraf da korunur.</p>
+  <div class="tabs">
+    <button class="tab active" id="tab-carrier" onclick="switchTab('carrier')">🎒 <span id="tab1-text">Taşıyıcıyım</span></button>
+    <button class="tab" id="tab-sender" onclick="switchTab('sender')">📦 <span id="tab2-text">Gönderici olacağım</span></button>
+  </div>
+  <div id="steps-carrier" class="steps-grid">
+    <div class="step-card"><div class="step-num">01</div><div class="step-icon">🗺️</div><h4 id="s1h">Güzergahını paylaş</h4><p id="s1p">Nereye, ne zaman gittiğini ve taşıyabileceğin ağırlığı gir.</p></div>
+    <div class="step-card"><div class="step-num">02</div><div class="step-icon">💬</div><h4 id="s2h">Teklif al</h4><p id="s2p">Göndericilerden teklif gelir, kabul ettiğini seç.</p></div>
+    <div class="step-card"><div class="step-num">03</div><div class="step-icon">📬</div><h4 id="s3h">Eşyayı teslim al</h4><p id="s3p">Göndericiyle buluşarak paketi al, sistem ödemeyi güvenceye alır.</p></div>
+    <div class="step-card"><div class="step-num">04</div><div class="step-icon">💰</div><h4 id="s4h">Kazan</h4><p id="s4p">Teslimat onaylanınca ödeme hesabına aktarılır.</p></div>
+  </div>
+  <div id="steps-sender" class="steps-grid" style="display:none">
+    <div class="step-card"><div class="step-num">01</div><div class="step-icon">📝</div><h4 id="ss1h">İlanını oluştur</h4><p id="ss1p">Eşyanı, gidecek yeri ve ödemeye hazır olduğun ücreti belirt.</p></div>
+    <div class="step-card"><div class="step-num">02</div><div class="step-icon">🔍</div><h4 id="ss2h">Yolcu bul</h4><p id="ss2p">Güzergahına uyan doğrulanmış taşıyıcıları gör, tercih ettiğini seç.</p></div>
+    <div class="step-card"><div class="step-num">03</div><div class="step-icon">🔒</div><h4 id="ss3h">Güvenli öde</h4><p id="ss3p">Ödeme teslimata kadar platformda güvende tutulur.</p></div>
+    <div class="step-card"><div class="step-num">04</div><div class="step-icon">✅</div><h4 id="ss4h">Teslim al</h4><p id="ss4p">Eşyan ulaştığında onayla, ödeme taşıyıcıya aktarılır.</p></div>
+  </div>
+</div>
+
+<div class="trust-section" id="trust">
+  <div class="trust-inner">
+    <div class="section-label" id="trust-label">Güven & Güvenlik</div>
+    <div class="section-title" id="trust-title">Her teslimat güvence altında</div>
+    <p class="section-desc" id="trust-desc">Hem taşıyıcıları hem gönderileri koruyan çok katmanlı güvenlik sistemi.</p>
+    <div class="trust-grid">
+      <div class="trust-card"><span class="t-icon">🪪</span><h4 id="t1h">Kimlik doğrulama</h4><p id="t1p">Tüm taşıyıcılar kimlik ve pasaport doğrulamasından geçer. Anonim kullanıcı yoktur.</p></div>
+      <div class="trust-card"><span class="t-icon">🔐</span><h4 id="t2h">Güvenli ödeme (Escrow)</h4><p id="t2p">Ödeme, teslimat onaylanana kadar platformda tutulur. Taşıyıcı para almadan bırakamaz.</p></div>
+      <div class="trust-card"><span class="t-icon">🛡️</span><h4 id="t3h">Eşya sigortası</h4><p id="t3p">Her teslimat için temel sigorta dahildir. İsteğe bağlı ek sigorta seçeneği mevcuttur.</p></div>
+      <div class="trust-card"><span class="t-icon">⭐</span><h4 id="t4h">Karşılıklı değerlendirme</h4><p id="t4p">Her teslimat sonrası her iki taraf birbirini puanlar. Düşük puanlı kullanıcılar platformdan çıkarılır.</p></div>
+      <div class="trust-card"><span class="t-icon">📍</span><h4 id="t5h">Anlık takip</h4><p id="t5p">Göndericiler eşyalarının nerede olduğunu gerçek zamanlı takip edebilir.</p></div>
+      <div class="trust-card"><span class="t-icon">🎧</span><h4 id="t6h">7/24 destek</h4><p id="t6p">Anlaşmazlık veya sorun durumunda uzman destek ekibimiz her zaman yanınızda.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section" id="contact">
+  <div class="cta-box">
+    <h2 id="cta-h">Hemen başlamaya hazır mısın?</h2>
+    <p id="cta-p">Binlerce yolcu ve gönderici seni bekliyor. Ücretsiz kaydol, dakikalar içinde ilk ilanını ver.</p>
+    <div class="cta-btns">
+      <button class="cta-white"><span id="cta1-text">🎒 Taşıyıcı ol</span></button>
+      <button class="cta-outline"><span id="cta2-text">📦 Eşya gönder</span></button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo"><span class="logo-dot"></span>Carry For Me</div>
+  <div class="footer-links">
+    <a id="f1">Gizlilik</a>
+    <a id="f2">Kullanım Koşulları</a>
+    <a id="f3">SSS</a>
+  </div>
+  <small id="footer-copy">© 2025 Carry For Me</small>
+</footer>
+
+<script>
+const copy = {
+  tr: {
+    'nav-how':'Nasıl çalışır?','nav-trust':'Güven & Güvenlik','nav-cta':'Başla',
+    'hero-tag':'✈️ Seyahat et. Taşı. Kazan.',
+    'hero-h1':'Yolculuğunu <em style="color:#378ADD">kazanca</em> dönüştür',
+    'hero-p':'Zaten seyahat ediyorsun — neden boş bavulunla gittin? Başkalarının eşyalarını taşı, ekstra para kazan. Ya da güvendiğin bir yolcuya eşyanı teslim et.',
+    'card1-h':'Taşıyıcı ol','card1-p':'Seyahat ederken başkalarının eşyalarını taşı, her teslimat için ücret al.','card1-badge':'Yolcular için →',
+    'card2-h':'Eşya gönder','card2-p':'Gidecek bir yolcu bul, eşyanı emanet et — kurye fiyatının çok altında.','card2-badge':'Göndericiler için →',
+    'stat1':'Aktif taşıyıcı','stat2':'Güzergah','stat3':'Kurye tasarrufu','stat4':'Ortalama puan',
+    'how-label':'Nasıl çalışır?','how-title':'İki taraf, tek platform',
+    'how-desc':'Taşıyıcılar ve göndericiler platformumuzda buluşur. Güvenli ödeme, sigorta ve değerlendirme sistemiyle her iki taraf da korunur.',
+    'tab1-text':'Taşıyıcıyım','tab2-text':'Gönderici olacağım',
+    's1h':'Güzergahını paylaş','s1p':'Nereye, ne zaman gittiğini ve taşıyabileceğin ağırlığı gir.',
+    's2h':'Teklif al','s2p':'Göndericilerden teklif gelir, kabul ettiğini seç.',
+    's3h':'Eşyayı teslim al','s3p':'Göndericiyle buluşarak paketi al, sistem ödemeyi güvenceye alır.',
+    's4h':'Kazan','s4p':'Teslimat onaylanınca ödeme hesabına aktarılır.',
+    'ss1h':'İlanını oluştur','ss1p':'Eşyanı, gidecek yeri ve ödemeye hazır olduğun ücreti belirt.',
+    'ss2h':'Yolcu bul','ss2p':'Güzergahına uyan doğrulanmış taşıyıcıları gör, tercih ettiğini seç.',
+    'ss3h':'Güvenli öde','ss3p':'Ödeme teslimata kadar platformda güvende tutulur.',
+    'ss4h':'Teslim al','ss4p':'Eşyan ulaştığında onayla, ödeme taşıyıcıya aktarılır.',
+    'trust-label':'Güven & Güvenlik','trust-title':'Her teslimat güvence altında',
+    'trust-desc':'Hem taşıyıcıları hem gönderileri koruyan çok katmanlı güvenlik sistemi.',
+    't1h':'Kimlik doğrulama','t1p':'Tüm taşıyıcılar kimlik ve pasaport doğrulamasından geçer. Anonim kullanıcı yoktur.',
+    't2h':'Güvenli ödeme (Escrow)','t2p':'Ödeme, teslimat onaylanana kadar platformda tutulur.',
+    't3h':'Eşya sigortası','t3p':'Her teslimat için temel sigorta dahildir.',
+    't4h':'Karşılıklı değerlendirme','t4p':'Her teslimat sonrası her iki taraf birbirini puanlar.',
+    't5h':'Anlık takip','t5p':'Göndericiler eşyalarının nerede olduğunu gerçek zamanlı takip edebilir.',
+    't6h':'7/24 destek','t6p':'Anlaşmazlık durumunda uzman destek ekibimiz yanınızda.',
+    'cta-h':'Hemen başlamaya hazır mısın?',
+    'cta-p':'Binlerce yolcu ve gönderici seni bekliyor. Ücretsiz kaydol, dakikalar içinde ilk ilanını ver.',
+    'cta1-text':'🎒 Taşıyıcı ol','cta2-text':'📦 Eşya gönder',
+    'f1':'Gizlilik','f2':'Kullanım Koşulları','f3':'SSS','footer-copy':'© 2025 Carry For Me'
+  },
+  en: {
+    'nav-how':'How it works','nav-trust':'Trust & Safety','nav-cta':'Get started',
+    'hero-tag':'✈️ Travel. Carry. Earn.',
+    'hero-h1':'Turn your journey into <em style="color:#378ADD">earnings</em>',
+    'hero-p':"You're already traveling — why go with an empty bag? Carry someone's package and earn extra cash. Or find a trusted traveler to deliver your item for a fraction of courier prices.",
+    'card1-h':'Become a carrier','card1-p':'Carry packages on your travels and earn money for every delivery.','card1-badge':'For travelers →',
+    'card2-h':'Send a package','card2-p':'Find a traveler heading your way and send your item at a fraction of courier cost.','card2-badge':'For senders →',
+    'stat1':'Active carriers','stat2':'Routes','stat3':'Courier savings','stat4':'Average rating',
+    'how-label':'How it works','how-title':'Two sides, one platform',
+    'how-desc':'Carriers and senders meet on our platform. Secure payments, insurance, and a rating system protect both sides.',
+    'tab1-text':"I'm a carrier",'tab2-text':"I'm a sender",
+    's1h':'Share your route','s1p':"Enter where you're going, when, and how much you can carry.",
+    's2h':'Receive offers','s2p':'Senders will send you offers — accept the ones you like.',
+    's3h':'Pick up the item','s3p':'Meet the sender, collect the package. Payment is held securely.',
+    's4h':'Get paid','s4p':'Once delivery is confirmed, funds are transferred to your account.',
+    'ss1h':'Post your listing','ss1p':"Describe your item, destination, and what you're willing to pay.",
+    'ss2h':'Find a traveler','ss2p':'Browse verified carriers on your route and choose who you trust.',
+    'ss3h':'Pay securely','ss3p':'Your payment is held in escrow until delivery is confirmed.',
+    'ss4h':'Receive your item','ss4p':'Confirm delivery and the carrier gets paid.',
+    'trust-label':'Trust & Safety','trust-title':'Every delivery is protected',
+    'trust-desc':'Multi-layer security that protects both carriers and senders on every shipment.',
+    't1h':'Identity verification','t1p':'All carriers go through ID and passport verification. No anonymous users.',
+    't2h':'Secure payments (Escrow)','t2p':'Payment is held on the platform until delivery is confirmed.',
+    't3h':'Item insurance','t3p':'Basic insurance is included with every delivery.',
+    't4h':'Mutual reviews','t4p':'Both parties rate each other after every delivery.',
+    't5h':'Real-time tracking','t5p':"Senders can track their item's location in real time.",
+    't6h':'24/7 support','t6p':'Our expert support team is always here for disputes or issues.',
+    'cta-h':'Ready to get started?',
+    'cta-p':'Thousands of travelers and senders are waiting. Sign up free and post your first listing in minutes.',
+    'cta1-text':'🎒 Become a carrier','cta2-text':'📦 Send a package',
+    'f1':'Privacy','f2':'Terms of Use','f3':'FAQ','footer-copy':'© 2025 Carry For Me'
+  }
+};
+
+function setLang(lang) {
+  document.getElementById('btn-tr').classList.toggle('active', lang==='tr');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  const t = copy[lang];
+  for (const [id, val] of Object.entries(t)) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = val;
+  }
+  document.documentElement.lang = lang;
+}
+
+function switchTab(tab) {
+  document.getElementById('tab-carrier').classList.toggle('active', tab==='carrier');
+  document.getElementById('tab-sender').classList.toggle('active', tab==='sender');
+  document.getElementById('steps-carrier').style.display = tab==='carrier' ? 'grid' : 'none';
+  document.getElementById('steps-sender').style.display = tab==='sender' ? 'grid' : 'none';
+}
+</script>
+</body>
+</html>
